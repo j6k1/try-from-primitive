@@ -14,6 +14,8 @@ pub trait TryFromPrimitive: Sized {
     fn try_from_u128(i:u128) -> Result<Self,error::FromPrimitiveError>;
     fn try_from_isize(i:isize) -> Result<Self,error::FromPrimitiveError>;
     fn try_from_usize(i:usize) -> Result<Self,error::FromPrimitiveError>;
+    fn try_from_f32(i:f32) -> Result<Self,error::FromPrimitiveError>;
+    fn try_from_f64(i:f64) -> Result<Self,error::FromPrimitiveError>;
 }
 
 impl<T> TryFromPrimitive for T where T: FromPrimitive {
@@ -86,6 +88,18 @@ impl<T> TryFromPrimitive for T where T: FromPrimitive {
     fn try_from_usize(i:usize) -> Result<Self,error::FromPrimitiveError> {
         T::from_usize(i).ok_or(error::FromPrimitiveError::new(
             format!("An error occurred during type conversion from value {} of type usize.",i)
+        ))
+    }
+
+    fn try_from_f32(i:f32) -> Result<Self,error::FromPrimitiveError> {
+        T::from_f32(i).ok_or(error::FromPrimitiveError::new(
+            format!("An error occurred during type conversion from value {} of type f32.",i)
+        ))
+    }
+
+    fn try_from_f64(i:f64) -> Result<Self,error::FromPrimitiveError> {
+        T::from_f64(i).ok_or(error::FromPrimitiveError::new(
+            format!("An error occurred during type conversion from value {} of type f64.",i)
         ))
     }
 }

@@ -1,0 +1,18 @@
+[package]
+name = "try-from-primitive"
+version = "0.1.0"
+authors = ["jinpu <nanasi18@gmail.com>"]
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+description = "A wrapper for num_traits::FromPrimitive that returns a Result type when converting from primitive types"
+documentation = "https://docs.rs/try-from-primitive/"
+homepage = "https://crates.io/crates/try-from-primitive"
+repository = "https://github.com/j6k1/try-from-primitive"
+readme = "README.md"
+
+keywords = ["from-primitive","type-cast"]
+license = "MIT"
+
+[dependencies]
+num-traits = "0.2.14"
